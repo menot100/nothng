@@ -2840,3 +2840,94 @@
     transform: none;
   }
 }
+
+
+/* GET STARTED — spatial onboarding and installation surfaces */
+.dark .jarvis-get-started-hero {
+  position: relative;
+  padding: 24px 16px 30px;
+  border-bottom: 1px solid rgba(211, 202, 231, .09);
+  background: radial-gradient(ellipse at 50% 0%, rgba(160, 125, 235, .09), transparent 64%);
+}
+
+.dark .jarvis-get-started-hero > div:first-child {
+  border: 1px solid rgba(190, 165, 255, .20);
+  box-shadow: 0 0 36px rgba(139, 92, 246, .12), inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+
+.dark .jarvis-get-started-section {
+  border-color: rgba(211, 202, 231, .14) !important;
+  background: rgba(16, 15, 22, .54);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .13), inset 0 1px 0 rgba(255, 255, 255, .03);
+  backdrop-filter: blur(20px) saturate(125%);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
+}
+
+.dark .jarvis-get-started-section > button {
+  background:
+    linear-gradient(110deg, rgba(183, 154, 255, .075), transparent 64%),
+    rgba(18, 16, 25, .62) !important;
+}
+
+.dark .jarvis-get-started-section > div {
+  background: rgba(11, 10, 15, .54) !important;
+}
+
+.dark .jarvis-get-started-code {
+  border: 1px solid rgba(211, 202, 231, .12);
+  background: rgba(7, 7, 10, .74) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025);
+}
+
+.dark .jarvis-get-started-code button {
+  opacity: .72;
+  border: 1px solid rgba(211, 202, 231, .12);
+}
+
+.dark .jarvis-get-started-code button:hover {
+  opacity: 1;
+  border-color: rgba(183, 154, 255, .30);
+}
+
+.dark .jarvis-get-started-status,
+.dark .jarvis-get-started-download,
+.dark .jarvis-get-started-requirements {
+  border: 1px solid rgba(211, 202, 231, .15) !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(183, 154, 255, .065), transparent 60%),
+    rgba(17, 16, 23, .60) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .035);
+  backdrop-filter: blur(22px) saturate(125%);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+}
+
+.dark .jarvis-get-started-cta {
+  border: 1px solid rgba(229, 218, 255, .24);
+  box-shadow: 0 7px 24px rgba(137, 107, 197, .16);
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+
+.dark .jarvis-get-started-cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+  box-shadow: 0 10px 30px rgba(137, 107, 197, .24);
+}
+
+@media (max-width: 640px) {
+  .dark .jarvis-get-started-hero {
+    padding: 16px 10px 22px;
+    margin-bottom: 28px;
+  }
+  .dark .jarvis-get-started-download {
+    padding: 22px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dark .jarvis-get-started-cta {
+    transition: none !important;
+  }
+  .dark .jarvis-get-started-cta:hover {
+    transform: none;
+  }
+}
