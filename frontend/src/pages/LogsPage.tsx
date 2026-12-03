@@ -64,7 +64,7 @@ export function LogsPage() {
 
         {/* Log entries */}
         <div
-          className="flex-1 overflow-y-auto rounded-xl p-4 font-mono text-xs leading-relaxed"
+          className="jarvis-log-console flex-1 overflow-y-auto rounded-xl p-4 font-mono text-xs leading-relaxed"
           style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)' }}
         >
           {logEntries.length === 0 ? (
