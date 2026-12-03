@@ -113,7 +113,7 @@ function CodeBlock({ code }: { code: string }) {
 
   return (
     <div
-      className="relative group rounded-lg px-4 py-3 text-sm font-mono overflow-x-auto"
+      className="jarvis-get-started-code relative group rounded-lg px-4 py-3 text-sm font-mono overflow-x-auto"
       style={{ background: 'var(--color-bg-tertiary)', color: 'var(--color-text)' }}
     >
       <pre className="whitespace-pre-wrap break-all">{code}</pre>
@@ -145,7 +145,7 @@ function Section({
 
   return (
     <div
-      className="rounded-xl overflow-hidden"
+      className="jarvis-get-started-section rounded-xl overflow-hidden"
       style={{ border: '1px solid var(--color-border)' }}
     >
       <button
@@ -191,7 +191,7 @@ function HostedView() {
   }, []);
 
   return (
-    <div className="text-center mb-14">
+    <div className="jarvis-get-started-hero text-center mb-14">
       <div
         className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5"
         style={{ background: 'var(--color-accent-subtle)', color: 'var(--color-accent)' }}
@@ -217,7 +217,7 @@ function HostedView() {
           </div>
           <button
             onClick={() => navigate('/')}
-            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-medium transition-opacity cursor-pointer"
+            className="jarvis-get-started-cta inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-medium transition-opacity cursor-pointer"
             style={{ background: 'var(--color-accent)', color: 'var(--color-on-accent)' }}
             onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.9')}
             onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
@@ -255,7 +255,7 @@ function DesktopView() {
 
   return (
     <>
-      <div className="text-center mb-14">
+      <div className="jarvis-get-started-hero text-center mb-14">
         <div
           className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5"
           style={{ background: 'var(--color-accent-subtle)', color: 'var(--color-accent)' }}
@@ -281,7 +281,7 @@ function DesktopView() {
       </div>
 
       <div
-        className="rounded-xl p-6 mb-8 text-center"
+        className="jarvis-get-started-status rounded-xl p-6 mb-8 text-center"
         style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)' }}
       >
         <div className="flex items-center justify-center gap-2 mb-2" style={{ color: 'var(--color-accent)' }}>
@@ -293,7 +293,7 @@ function DesktopView() {
         </p>
         <button
           onClick={() => navigate('/')}
-          className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-medium transition-opacity cursor-pointer"
+          className="jarvis-get-started-cta inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-medium transition-opacity cursor-pointer"
           style={{ background: 'var(--color-accent)', color: 'var(--color-on-accent)' }}
           onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.9')}
           onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
@@ -328,7 +328,7 @@ function SelfHostedView() {
   return (
     <>
       {/* Hero */}
-      <div className="text-center mb-14">
+      <div className="jarvis-get-started-hero text-center mb-14">
         <div
           className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5"
           style={{ background: 'var(--color-accent-subtle)', color: 'var(--color-accent)' }}
@@ -356,7 +356,7 @@ function SelfHostedView() {
       {/* Desktop Download */}
       <div className="mb-10">
         <div
-          className="rounded-xl p-8 text-center"
+          className="jarvis-get-started-download rounded-xl p-8 text-center"
           style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)' }}
         >
           <div className="flex items-center justify-center gap-2 mb-1">
@@ -371,7 +371,7 @@ function SelfHostedView() {
 
           <a
             href={`${GITHUB_BASE}/${primary.file}`}
-            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-medium transition-opacity cursor-pointer"
+            className="jarvis-get-started-cta inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-medium transition-opacity cursor-pointer"
             style={{ background: 'var(--color-accent)', color: 'var(--color-on-accent)' }}
             onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.9')}
             onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
@@ -438,7 +438,7 @@ function SelfHostedView() {
 
       {/* System Requirements */}
       <div
-        className="rounded-xl px-6 py-5"
+        className="jarvis-get-started-requirements rounded-xl px-6 py-5"
         style={{ background: 'var(--color-bg-secondary)', border: '1px solid var(--color-border)' }}
       >
         <div className="flex items-center gap-2 mb-3">
