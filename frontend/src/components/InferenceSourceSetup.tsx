@@ -53,9 +53,9 @@ export async function persistAndStartInferenceSource(
 
 function SetupFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div className="fixed inset-0 flex items-center justify-center" style={{ background: 'var(--color-bg)' }}>
-      <div className="w-full max-w-lg px-6">
-        <div className="text-center mb-8">
+    <div className="jarvis-inference-setup-screen fixed inset-0 flex items-center justify-center" style={{ background: 'var(--color-bg)' }}>
+      <div className="jarvis-inference-setup-card w-full max-w-lg px-6">
+        <div className="jarvis-inference-setup-hero text-center mb-8">
           <div
             className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4"
             style={{ background: 'var(--color-accent-subtle)', color: 'var(--color-accent)' }}
@@ -91,7 +91,7 @@ export function InferenceSourceChooser({
         <button
           type="button"
           onClick={() => onChoose('ollama')}
-          className="flex items-start gap-4 p-4 rounded-xl text-left transition-all cursor-pointer"
+          className="jarvis-inference-choice flex items-start gap-4 p-4 rounded-xl text-left transition-all cursor-pointer"
           style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)' }}
         >
           <Cpu size={22} className="shrink-0 mt-0.5" style={{ color: 'var(--color-accent)' }} />
@@ -152,7 +152,7 @@ export function InferenceRecoveryButton({
       type="button"
       onClick={onChange}
       disabled={recovering}
-      className="w-full mt-4 py-2.5 px-4 rounded-xl text-sm font-medium cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
+      className="jarvis-inference-recovery w-full mt-4 py-2.5 px-4 rounded-xl text-sm font-medium cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
       style={{
         color: 'var(--color-text-secondary)',
         border: '1px solid var(--color-border)',
