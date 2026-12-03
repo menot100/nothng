@@ -3274,3 +3274,47 @@
     transition: none !important;
   }
 }
+
+
+/* LIGHT THEME — Intelligence Bay remains a mobile overlay, not a squeezed column */
+.light .jarvis-system-hologram {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 78%, transparent);
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(160, 125, 235, .10), transparent 66%),
+    linear-gradient(180deg, rgba(183, 154, 255, .025), transparent);
+}
+
+.light .jarvis-system-hologram > span {
+  color: var(--color-text-tertiary);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not(.dark):not(.light) .jarvis-system-hologram {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 78%, transparent);
+    background:
+      radial-gradient(ellipse at 50% 48%, rgba(160, 125, 235, .10), transparent 66%),
+      linear-gradient(180deg, rgba(183, 154, 255, .025), transparent);
+  }
+  :root:not(.dark):not(.light) .jarvis-system-hologram > span {
+    color: var(--color-text-tertiary);
+  }
+}
+
+@media (max-width: 760px) {
+  .light .jarvis-system-panel,
+  :root:not(.dark):not(.light) .jarvis-system-panel {
+    position: fixed;
+    z-index: 45;
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: min(280px, calc(100vw - 88px)) !important;
+    min-width: min(280px, calc(100vw - 88px)) !important;
+    border: 1px solid rgba(140, 125, 165, .22) !important;
+    border-radius: 18px;
+    background: rgba(250, 249, 253, .94) !important;
+    box-shadow: 0 24px 70px rgba(20, 16, 30, .22);
+    backdrop-filter: blur(26px) saturate(130%);
+    -webkit-backdrop-filter: blur(26px) saturate(130%);
+  }
+}
