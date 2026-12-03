@@ -3145,3 +3145,132 @@
     transform: none;
   }
 }
+
+
+/* AGENT LAUNCH WIZARD — two-step glass modal */
+.dark .jarvis-agent-wizard-overlay {
+  padding: 18px 12px;
+  overflow-y: auto;
+  background: rgba(3, 3, 7, .70) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.dark .jarvis-agent-wizard-panel {
+  width: min(100%, 560px);
+  max-height: min(86vh, 820px);
+  overflow-y: auto;
+  border: 1px solid rgba(211, 202, 231, .17) !important;
+  border-radius: 19px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(183, 154, 255, .095), transparent 52%),
+    linear-gradient(145deg, rgba(190, 169, 235, .055), transparent 62%),
+    rgba(14, 13, 19, .95) !important;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .48), inset 0 1px 0 rgba(255, 255, 255, .05);
+  backdrop-filter: blur(28px) saturate(135%);
+  -webkit-backdrop-filter: blur(28px) saturate(135%);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(183, 154, 255, .22) transparent;
+}
+
+.dark .jarvis-agent-template-choice {
+  border-color: rgba(211, 202, 231, .15) !important;
+  background:
+    linear-gradient(135deg, rgba(183, 154, 255, .06), transparent 64%),
+    rgba(22, 20, 29, .62) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035);
+}
+
+.dark .jarvis-agent-template-choice:hover {
+  border-color: rgba(183, 154, 255, .32) !important;
+  background-color: rgba(183, 154, 255, .10) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .18);
+}
+
+.dark .jarvis-agent-wizard-panel input,
+.dark .jarvis-agent-wizard-panel select,
+.dark .jarvis-agent-wizard-panel textarea {
+  color: #f2eff8;
+  caret-color: #c5adff;
+}
+
+.dark .jarvis-agent-wizard-panel input::placeholder,
+.dark .jarvis-agent-wizard-panel textarea::placeholder {
+  color: rgba(165, 157, 180, .68);
+}
+
+/* Conversation history popover */
+.dark .jarvis-history-dock {
+  border-color: rgba(211, 202, 231, .17) !important;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(183, 154, 255, .09), transparent 54%),
+    rgba(13, 12, 18, .91) !important;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .045) !important;
+  backdrop-filter: blur(26px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(135%) !important;
+}
+
+.dark .jarvis-history-dock .jarvis-search-box {
+  border-color: rgba(211, 202, 231, .13);
+  background: rgba(22, 20, 29, .62);
+}
+
+.dark .jarvis-history-dock [class*="group flex items-center"] {
+  border: 1px solid transparent;
+}
+
+.dark .jarvis-history-dock [class*="group flex items-center"]:hover {
+  border-color: rgba(211, 202, 231, .10);
+  background: rgba(183, 154, 255, .055) !important;
+}
+
+/* Sonner notifications */
+.dark [data-sonner-toaster] [data-sonner-toast],
+.dark .toaster [data-sonner-toast],
+.dark .cn-toast {
+  color: rgba(242, 240, 247, .96) !important;
+  border: 1px solid rgba(211, 202, 231, .17) !important;
+  background:
+    linear-gradient(135deg, rgba(183, 154, 255, .055), transparent 62%),
+    rgba(16, 15, 22, .94) !important;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .045) !important;
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+}
+
+.dark [data-sonner-toaster] [data-sonner-toast] [data-description],
+.dark .toaster [data-sonner-toast] [data-description],
+.dark .cn-toast [data-description] {
+  color: rgba(180, 174, 194, .90) !important;
+}
+
+.dark [data-sonner-toaster] [data-sonner-toast] [data-close-button],
+.dark .toaster [data-sonner-toast] [data-close-button] {
+  color: rgba(210, 204, 223, .76) !important;
+  background: rgba(255, 255, 255, .045) !important;
+  border-color: rgba(211, 202, 231, .14) !important;
+}
+
+@media (max-width: 640px) {
+  .dark .jarvis-agent-wizard-overlay {
+    align-items: flex-start;
+  }
+  .dark .jarvis-agent-wizard-panel {
+    margin-block: 12px;
+    padding: 18px !important;
+    max-height: calc(100vh - 48px);
+  }
+  .dark .jarvis-history-dock {
+    left: 12px !important;
+    top: 12px !important;
+    bottom: 12px !important;
+    width: min(300px, calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dark .jarvis-agent-template-choice {
+    transition: none !important;
+  }
+}
