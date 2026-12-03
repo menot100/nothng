@@ -817,7 +817,7 @@ function LaunchWizard({
             ))}
             <button
               onClick={() => selectTemplate(null)}
-              className="text-left p-4 rounded-lg transition-all items-start"
+              className="jarvis-agent-template-choice text-left p-4 rounded-lg transition-all items-start"
               style={{ border: '1px solid var(--color-border)', background: 'var(--color-bg-secondary)' }}
               onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.background = 'color-mix(in srgb, var(--color-accent-purple) 6%, transparent)'; }}
               onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--color-border)'; e.currentTarget.style.background = 'var(--color-bg-secondary)'; }}
@@ -836,7 +836,7 @@ function LaunchWizard({
 
   // ── Step 2: Configuration ──
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center" style={{ background: 'rgba(0,0,0,0.6)' }}>
+    <div className="jarvis-agent-wizard-overlay fixed inset-0 z-50 flex items-center justify-center" style={{ background: 'rgba(0,0,0,0.6)' }}>
       <div className="jarvis-agent-wizard-panel rounded-xl p-6 w-full max-w-lg max-h-[85vh] overflow-y-auto" style={{ background: 'var(--color-bg)', border: '1px solid var(--color-border)' }}>
         <div className="flex justify-between items-center mb-4">
           <div className="flex items-center gap-2">
