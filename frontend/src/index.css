@@ -3013,3 +3013,135 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+/* COMMAND PALETTE — centered spatial model control */
+.dark .jarvis-command-overlay {
+  padding: clamp(38px, 11vh, 112px) 12px 18px !important;
+}
+
+.dark .jarvis-command-overlay > div:first-child {
+  background: rgba(3, 3, 7, .66) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.dark .jarvis-command-palette {
+  max-height: min(76vh, 720px);
+  border: 1px solid rgba(211, 202, 231, .18) !important;
+  border-radius: 18px !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(183, 154, 255, .10), transparent 56%),
+    rgba(14, 13, 19, .94) !important;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .48), inset 0 1px 0 rgba(255, 255, 255, .05) !important;
+  backdrop-filter: blur(30px) saturate(140%);
+  -webkit-backdrop-filter: blur(30px) saturate(140%);
+}
+
+.dark .jarvis-command-palette input {
+  color: #f2eff8;
+  caret-color: #c5adff;
+}
+
+.dark .jarvis-command-palette input::placeholder {
+  color: rgba(165, 157, 180, .68);
+}
+
+.dark .jarvis-command-results {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(183, 154, 255, .22) transparent;
+}
+
+.dark .jarvis-command-results > div:hover {
+  background-color: rgba(183, 154, 255, .065) !important;
+}
+
+.dark .jarvis-command-palette button:focus-visible {
+  outline: 2px solid rgba(190, 165, 255, .72);
+  outline-offset: 2px;
+}
+
+.dark .jarvis-command-palette kbd {
+  color: rgba(194, 185, 211, .88);
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid rgba(211, 202, 231, .10);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+
+/* Inference source chooser and consent flow */
+.dark .jarvis-inference-setup-screen {
+  overflow-y: auto;
+  padding: 22px 0;
+  background:
+    radial-gradient(ellipse at 50% 10%, rgba(143, 112, 205, .17), transparent 48%),
+    #07070a !important;
+}
+
+.dark .jarvis-inference-setup-card {
+  position: relative;
+  padding: 24px 20px;
+  border: 1px solid rgba(211, 202, 231, .16);
+  border-radius: 22px;
+  background:
+    linear-gradient(145deg, rgba(190, 169, 235, .055), transparent 60%),
+    rgba(15, 14, 20, .76);
+  box-shadow: 0 24px 68px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .045);
+  backdrop-filter: blur(28px) saturate(130%);
+  -webkit-backdrop-filter: blur(28px) saturate(130%);
+}
+
+.dark .jarvis-inference-setup-hero {
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(211, 202, 231, .09);
+}
+
+.dark .jarvis-inference-setup-hero > div:first-child {
+  border: 1px solid rgba(190, 165, 255, .20);
+  box-shadow: 0 0 34px rgba(139, 92, 246, .12), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+
+.dark .jarvis-inference-choice {
+  border: 1px solid rgba(211, 202, 231, .14) !important;
+  background:
+    linear-gradient(115deg, rgba(183, 154, 255, .06), transparent 65%),
+    rgba(19, 17, 26, .60) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+
+.dark .jarvis-inference-choice:hover {
+  border-color: rgba(183, 154, 255, .30) !important;
+  background-color: rgba(183, 154, 255, .10) !important;
+  transform: translateY(-1px);
+}
+
+.dark .jarvis-inference-recovery {
+  border-color: rgba(211, 202, 231, .16) !important;
+  background: rgba(255, 255, 255, .035) !important;
+}
+
+@media (max-width: 520px) {
+  .dark .jarvis-command-overlay {
+    padding-top: 52px !important;
+  }
+  .dark .jarvis-command-palette {
+    max-height: calc(100vh - 68px);
+  }
+  .dark .jarvis-inference-setup-card {
+    margin: 10px;
+    padding: 20px 14px;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dark .jarvis-inference-choice {
+    transition: none !important;
+  }
+  .dark .jarvis-inference-choice:hover {
+    transform: none;
+  }
+}
