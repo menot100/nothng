@@ -2099,3 +2099,83 @@ body {
     animation: none !important;
   }
 }
+
+
+/* SPATIAL GLASS — shared treatment for every routed workspace page */
+.jarvis-page {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(160, 132, 214, 0.10), transparent 48%),
+    radial-gradient(ellipse at 100% 85%, rgba(133, 103, 174, 0.055), transparent 36%),
+    rgba(7, 7, 10, 0.16) !important;
+}
+
+.jarvis-page > div {
+  position: relative;
+}
+
+.jarvis-page header {
+  position: relative;
+}
+
+.jarvis-page header h1 {
+  text-shadow: 0 0 24px rgba(190, 165, 255, 0.10);
+}
+
+.jarvis-page [style*="var(--color-surface)"],
+.jarvis-page [style*="var(--color-bg-secondary)"] {
+  background-color: rgba(19, 17, 26, 0.54) !important;
+  border-color: rgba(211, 202, 231, 0.15) !important;
+  box-shadow: 0 14px 38px rgba(0,0,0,0.13), inset 0 1px 0 rgba(255,255,255,0.035);
+  backdrop-filter: blur(20px) saturate(125%);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
+}
+
+.jarvis-page input,
+.jarvis-page select,
+.jarvis-page textarea {
+  background-color: rgba(12, 11, 17, 0.62) !important;
+  border-color: rgba(211, 202, 231, 0.17) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.jarvis-page button {
+  border-color: color-mix(in srgb, var(--color-border) 88%, transparent);
+}
+
+.jarvis-page button:hover:not(:disabled) {
+  box-shadow: 0 5px 22px rgba(139, 92, 246, 0.075);
+}
+
+.jarvis-page [style*="var(--color-bg-tertiary)"] {
+  background-color: rgba(31, 27, 40, 0.54) !important;
+}
+
+.jarvis-chat-page {
+  background: rgba(7, 7, 10, 0.12) !important;
+}
+
+.jarvis-chat-page > div {
+  min-width: 0;
+}
+
+.jarvis-page pre,
+.jarvis-page code {
+  border-color: rgba(211, 202, 231, 0.12);
+}
+
+@media (max-width: 767px) {
+  .jarvis-page {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(160, 132, 214, 0.075), transparent 48%),
+      rgba(7, 7, 10, 0.20) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jarvis-page *,
+  .jarvis-chat-page * {
+    scroll-behavior: auto !important;
+  }
+}
