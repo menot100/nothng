@@ -1207,7 +1207,7 @@ function AgentCard({
   return (
     <div
       onClick={onClick}
-      className="p-4 rounded-lg cursor-pointer transition-colors"
+      className="jarvis-agent-card p-4 rounded-lg cursor-pointer transition-colors"
       style={{ background: 'var(--color-bg-secondary)', border: '1px solid var(--color-border)' }}
       onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'var(--color-accent)')}
       onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'var(--color-border)')}
