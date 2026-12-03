@@ -2237,3 +2237,73 @@
     transition: none !important;
   }
 }
+
+
+/* Holographic Intelligence Bay — translucent telemetry dock */
+.dark .jarvis-system-panel {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(160, 125, 235, .12), transparent 46%),
+    linear-gradient(180deg, rgba(18, 16, 25, .62), rgba(9, 9, 13, .58)) !important;
+  border-left: 1px solid rgba(211, 202, 231, .15) !important;
+  box-shadow: -18px 0 48px rgba(0,0,0,.15), inset 1px 0 rgba(255,255,255,.025);
+  backdrop-filter: blur(28px) saturate(130%);
+  -webkit-backdrop-filter: blur(28px) saturate(130%);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(183,154,255,.24) transparent;
+}
+
+.dark .jarvis-system-panel h4 {
+  color: rgba(190, 180, 210, .72) !important;
+  font-size: 9px !important;
+  letter-spacing: .17em !important;
+}
+
+.dark .jarvis-system-panel section + section {
+  padding-top: 2px;
+}
+
+.dark .jarvis-system-panel button {
+  border: 1px solid rgba(211, 202, 231, .09);
+  background: rgba(255,255,255,.025);
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.dark .jarvis-system-panel button:hover {
+  background: rgba(183,154,255,.10);
+  border-color: rgba(183,154,255,.24);
+}
+
+.dark .jarvis-system-panel > div:last-child > section {
+  position: relative;
+}
+
+.dark .jarvis-system-panel > div:last-child > section:not(:last-child)::after {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-top: 14px;
+  background: linear-gradient(90deg, rgba(211,202,231,.13), transparent);
+}
+
+@media (max-width: 760px) {
+  .dark .jarvis-system-panel {
+    position: fixed;
+    z-index: 45;
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: min(280px, calc(100vw - 88px)) !important;
+    min-width: min(280px, calc(100vw - 88px)) !important;
+    border: 1px solid rgba(211,202,231,.17) !important;
+    border-radius: 18px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.42);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jarvis-system-panel button {
+    transition: none !important;
+  }
+}
