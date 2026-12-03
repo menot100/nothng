@@ -2626,3 +2626,120 @@
     transform: none;
   }
 }
+
+
+/* LIGHT THEME GUARD — retain the native light palette */
+.light .jarvis-input-shell {
+  background: var(--color-input-bg, var(--color-surface)) !important;
+  border-color: var(--color-input-border, var(--color-border)) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.light .jarvis-composer-wrap {
+  background: var(--color-bg) !important;
+  border-top-color: var(--color-border) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.light .jarvis-chat-scroll {
+  background: transparent !important;
+}
+.light .jarvis-intelligence-bay {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.light .jarvis-spatial-page {
+  background: var(--color-bg) !important;
+}
+.light .jarvis-spatial-topbar {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+}
+.light .jarvis-spatial-panel {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.light .jarvis-spatial-bottom .jarvis-input-shell {
+  background: var(--color-input-bg, var(--color-surface)) !important;
+}
+.light .jarvis-nav-item.is-active {
+  background: var(--color-accent-subtle) !important;
+  border-color: var(--color-border) !important;
+  box-shadow: none !important;
+}
+.light .jarvis-page header h1 {
+  text-shadow: none !important;
+}
+.light .jarvis-page button:hover:not(:disabled) {
+  box-shadow: none !important;
+}
+@media (prefers-color-scheme: light) {
+  :root:not(.dark):not(.light) {
+  }
+  :root:not(.dark):not(.light) .jarvis-input-shell {
+    background: var(--color-input-bg, var(--color-surface)) !important;
+      border-color: var(--color-input-border, var(--color-border)) !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+  }
+
+  :root:not(.dark):not(.light) .jarvis-composer-wrap {
+    background: var(--color-bg) !important;
+      border-top-color: var(--color-border) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+  }
+
+  :root:not(.dark):not(.light) .jarvis-chat-scroll {
+    background: transparent !important;
+  }
+
+  :root:not(.dark):not(.light) .jarvis-intelligence-bay {
+    background: var(--color-surface) !important;
+      border-color: var(--color-border) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+  }
+
+  :root:not(.dark):not(.light) .jarvis-spatial-page {
+    background: var(--color-bg) !important;
+  }
+
+  :root:not(.dark):not(.light) .jarvis-spatial-topbar {
+    background: var(--color-surface) !important;
+      border-color: var(--color-border) !important;
+  }
+
+  :root:not(.dark):not(.light) .jarvis-spatial-panel {
+    background: var(--color-surface) !important;
+      border-color: var(--color-border) !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+  }
+
+  :root:not(.dark):not(.light) .jarvis-spatial-bottom .jarvis-input-shell {
+    background: var(--color-input-bg, var(--color-surface)) !important;
+  }
+
+  :root:not(.dark):not(.light) .jarvis-nav-item.is-active {
+    background: var(--color-accent-subtle) !important;
+      border-color: var(--color-border) !important;
+      box-shadow: none !important;
+  }
+
+  :root:not(.dark):not(.light) .jarvis-page header h1 {
+    text-shadow: none !important;
+  }
+
+  :root:not(.dark):not(.light) .jarvis-page button:hover:not(:disabled) {
+    box-shadow: none !important;
+  }
+}
