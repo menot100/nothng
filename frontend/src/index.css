@@ -276,8 +276,8 @@
   .dark .hljs-built_in,
   .dark .hljs-params { color: #fbbf24; }
 
-  .hljs-function { color: #2563eb; }
-  .dark .hljs-function { color: #60a5fa; }
+  .hljs-function { color: var(--color-accent); }
+  .dark .hljs-function { color: var(--color-accent-hover); }
 
   /* Markdown prose styling */
   .prose {
