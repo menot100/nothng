@@ -38,6 +38,7 @@ const CLOUD_PRICING = [
 
 export function SystemPanel() {
   const savings = useAppStore((s) => s.savings);
+  const activeId = useAppStore((s) => s.activeId);
   const streamState = useAppStore((s) => s.streamState);
   const ttsState = useTtsStore((s) => s.state);
   const toggleSystemPanel = useAppStore((s) => s.toggleSystemPanel);
@@ -74,7 +75,9 @@ export function SystemPanel() {
     if (savings) fetchData();
   }, [savings, fetchData]);
 
-  const hologramMode: HologramMode = streamState.isStreaming
+  const isCurrentChatStreaming = streamState.isStreaming && streamState.conversationId === activeId;
+
+  const hologramMode: HologramMode = isCurrentChatStreaming
     ? 'thinking'
     : ttsState === 'speaking'
       ? 'speaking'
