@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import { useAppStore } from '../../lib/store';
 import { getBase, authHeaders } from '../../lib/api';
+import { HolographicFace, type HologramMode } from './HolographicFace';
+import { useTtsStore } from '../../lib/tts';
 
 interface EnergyData {
   total_energy_j?: number;
@@ -36,6 +38,8 @@ const CLOUD_PRICING = [
 
 export function SystemPanel() {
   const savings = useAppStore((s) => s.savings);
+  const streamState = useAppStore((s) => s.streamState);
+  const ttsState = useTtsStore((s) => s.state);
   const toggleSystemPanel = useAppStore((s) => s.toggleSystemPanel);
   const liveEnergy = useAppStore((s) => s.liveEnergy);
   const [energy, setEnergy] = useState<EnergyData | null>(null);
@@ -70,6 +74,14 @@ export function SystemPanel() {
     if (savings) fetchData();
   }, [savings, fetchData]);
 
+  const hologramMode: HologramMode = streamState.isStreaming
+    ? 'thinking'
+    : ttsState === 'speaking'
+      ? 'speaking'
+      : ttsState === 'loading'
+        ? 'processing'
+        : 'idle';
+
   const promptK = (savings?.total_prompt_tokens ?? 0) / 1000;
   const completionK = (savings?.total_completion_tokens ?? 0) / 1000;
 
@@ -101,6 +113,11 @@ export function SystemPanel() {
         >
           <X size={14} />
         </button>
+      </div>
+
+      <div className="jarvis-system-hologram" aria-label="JARVIS holographic intelligence projection">
+        <HolographicFace mode={hologramMode} compact />
+        <span>LIVE NEURAL PROJECTION</span>
       </div>
 
       <div className="flex flex-col gap-4 p-4">
