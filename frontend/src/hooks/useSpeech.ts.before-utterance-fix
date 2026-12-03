@@ -1,0 +1,192 @@
+import { useState, useCallback, useRef, useEffect } from 'react';
+import { transcribeAudio, fetchSpeechHealth } from '../lib/api';
+
+export type SpeechState = 'idle' | 'recording' | 'transcribing';
+
+function recordCompleteChunk(
+  stream: MediaStream,
+  mimeType: string,
+  recorderRef: React.MutableRefObject<MediaRecorder | null>,
+): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    let recorder: MediaRecorder;
+
+    try {
+      recorder = new MediaRecorder(stream, { mimeType });
+    } catch (error) {
+      reject(error);
+      return;
+    }
+
+    const chunks: Blob[] = [];
+    recorderRef.current = recorder;
+
+    recorder.ondataavailable = (event) => {
+      if (event.data.size > 0) chunks.push(event.data);
+    };
+
+    recorder.onerror = () => {
+      reject(new Error('Microphone recording failed'));
+    };
+
+    recorder.onstop = () => {
+      if (recorderRef.current === recorder) recorderRef.current = null;
+      resolve(new Blob(chunks, { type: recorder.mimeType || mimeType }));
+    };
+
+    recorder.start();
+
+    // Stop this recorder after a complete 3.5-second recording.
+    window.setTimeout(() => {
+      if (recorder.state === 'recording') recorder.stop();
+    }, 3500);
+  });
+}
+
+export function useSpeech() {
+  const [state, setState] = useState<SpeechState>('idle');
+  const [error, setError] = useState<string | null>(null);
+  const [available, setAvailable] = useState(false);
+  const [isTranscribing, setIsTranscribing] = useState(false);
+
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const stoppingRef = useRef(false);
+  const callbackRef = useRef<((text: string) => void) | undefined>(undefined);
+
+  useEffect(() => {
+    fetchSpeechHealth()
+      .then((health) => setAvailable(health.available))
+      .catch(() => setAvailable(false));
+  }, []);
+
+  const startRecording = useCallback(async (
+    onTranscript?: (text: string) => void,
+  ): Promise<void> => {
+    if (streamRef.current || mediaRecorderRef.current?.state === 'recording') return;
+
+    setError(null);
+    stoppingRef.current = false;
+    callbackRef.current = onTranscript;
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setError('Microphone not supported in this browser');
+      return;
+    }
+
+    let localStream: MediaStream | null = null;
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      localStream = stream;
+
+      if (stoppingRef.current) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+
+      streamRef.current = stream;
+
+      const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+        ? 'audio/webm;codecs=opus'
+        : 'audio/webm';
+
+      setState('recording');
+
+      // Keep the microphone stream open while recording complete WebM files
+      // one after another. Each file is uploaded only after recorder.stop().
+      while (!stoppingRef.current) {
+        try {
+          const blob = await recordCompleteChunk(
+            stream,
+            mimeType,
+            mediaRecorderRef,
+          );
+
+          if (stoppingRef.current) break;
+          if (!blob.size) continue;
+
+          setIsTranscribing(true);
+
+          try {
+            const result = await transcribeAudio(blob, 'recording.webm');
+
+            if (!stoppingRef.current && result.text?.trim()) {
+              callbackRef.current?.(result.text.trim());
+            }
+          } catch (err) {
+            if (!stoppingRef.current) {
+              setError(err instanceof Error ? err.message : 'Transcription failed');
+            }
+          } finally {
+            setIsTranscribing(false);
+          }
+        } catch (err) {
+          if (!stoppingRef.current) {
+            setError(err instanceof Error ? err.message : 'Microphone recording failed');
+          }
+          break;
+        }
+      }
+    } catch {
+      setError('Microphone access denied');
+    } finally {
+      if (localStream) {
+        localStream.getTracks().forEach((track) => track.stop());
+
+        if (streamRef.current === localStream) {
+          streamRef.current = null;
+        }
+      }
+
+      mediaRecorderRef.current = null;
+      setIsTranscribing(false);
+
+      if (stoppingRef.current) setState('idle');
+    }
+  }, []);
+
+  const stopRecording = useCallback(async (): Promise<string> => {
+    stoppingRef.current = true;
+    callbackRef.current = undefined;
+
+    const recorder = mediaRecorderRef.current;
+
+    if (recorder && recorder.state !== 'inactive') {
+      recorder.stop();
+    }
+
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+
+    setState('idle');
+    setIsTranscribing(false);
+
+    return '';
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      stoppingRef.current = true;
+      callbackRef.current = undefined;
+
+      const recorder = mediaRecorderRef.current;
+      if (recorder && recorder.state !== 'inactive') {
+        recorder.stop();
+      }
+
+      streamRef.current?.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+    };
+  }, []);
+
+  return {
+    state,
+    error,
+    available,
+    startRecording,
+    stopRecording,
+    isRecording: state === 'recording',
+    isTranscribing,
+  };
+}

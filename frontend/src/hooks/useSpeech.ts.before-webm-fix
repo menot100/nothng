@@ -1,0 +1,152 @@
+import { useState, useCallback, useRef, useEffect } from 'react';
+import { transcribeAudio, fetchSpeechHealth } from '../lib/api';
+
+export type SpeechState = 'idle' | 'recording' | 'transcribing';
+
+export function useSpeech() {
+  const [state, setState] = useState<SpeechState>('idle');
+  const [error, setError] = useState<string | null>(null);
+  const [available, setAvailable] = useState(false);
+  const [isTranscribing, setIsTranscribing] = useState(false);
+
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const stoppingRef = useRef(false);
+  const callbackRef = useRef<((text: string) => void) | undefined>(undefined);
+  const transcriptionQueueRef = useRef<Promise<void>>(Promise.resolve());
+
+  useEffect(() => {
+    fetchSpeechHealth()
+      .then((health) => setAvailable(health.available))
+      .catch(() => setAvailable(false));
+  }, []);
+
+  const startRecording = useCallback(async (
+    onTranscript?: (text: string) => void,
+  ): Promise<void> => {
+    if (mediaRecorderRef.current?.state === 'recording') return;
+
+    setError(null);
+    stoppingRef.current = false;
+    callbackRef.current = onTranscript;
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setError('Microphone not supported in this browser');
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+      if (stoppingRef.current) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+
+      streamRef.current = stream;
+
+      const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+        ? 'audio/webm;codecs=opus'
+        : 'audio/webm';
+
+      const recorder = new MediaRecorder(stream, { mimeType });
+      mediaRecorderRef.current = recorder;
+
+      recorder.ondataavailable = (event) => {
+        if (stoppingRef.current || event.data.size === 0) return;
+
+        const blob = event.data;
+
+        // Keep transcription requests sequential to avoid overlapping chunks.
+        transcriptionQueueRef.current = transcriptionQueueRef.current
+          .then(async () => {
+            if (stoppingRef.current) return;
+
+            setIsTranscribing(true);
+            const result = await transcribeAudio(blob);
+
+            if (!stoppingRef.current && result.text?.trim()) {
+              callbackRef.current?.(result.text.trim());
+            }
+          })
+          .catch((err) => {
+            if (!stoppingRef.current) {
+              const message = err instanceof Error
+                ? err.message
+                : 'Transcription failed';
+              setError(message);
+            }
+          })
+          .finally(() => {
+            setIsTranscribing(false);
+          });
+      };
+
+      recorder.onerror = () => {
+        if (!stoppingRef.current) {
+          setError('Microphone recording failed');
+        }
+      };
+
+      // Send a short audio chunk every 3.5 seconds while the mic stays ON.
+      recorder.start(3500);
+      setState('recording');
+    } catch {
+      streamRef.current?.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+      mediaRecorderRef.current = null;
+      setError('Microphone access denied');
+      setState('idle');
+    }
+  }, []);
+
+  const stopRecording = useCallback(async (): Promise<string> => {
+    stoppingRef.current = true;
+    callbackRef.current = undefined;
+
+    const recorder = mediaRecorderRef.current;
+    if (recorder && recorder.state !== 'inactive') {
+      recorder.ondataavailable = null;
+      recorder.onstop = null;
+      recorder.stop();
+    }
+
+    mediaRecorderRef.current = null;
+
+    // Release the microphone immediately on mute.
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+
+    setState('idle');
+    setIsTranscribing(false);
+
+    return '';
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      stoppingRef.current = true;
+      callbackRef.current = undefined;
+
+      const recorder = mediaRecorderRef.current;
+      if (recorder && recorder.state !== 'inactive') {
+        recorder.ondataavailable = null;
+        recorder.onstop = null;
+        recorder.stop();
+      }
+
+      streamRef.current?.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+    };
+  }, []);
+
+  return {
+    state,
+    error,
+    available,
+    startRecording,
+    stopRecording,
+    isRecording: state === 'recording',
+    isTranscribing,
+  };
+}
