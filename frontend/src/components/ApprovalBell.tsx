@@ -5,7 +5,7 @@ import type { PendingApproval } from '../lib/api';
 
 const TIER_STYLES: Record<string, { label: string; color: string; bg: string }> = {
   trivial: { label: 'Trivial', color: 'var(--color-text-secondary)', bg: 'color-mix(in srgb, var(--color-text-secondary) 10%, transparent)' },
-  low:     { label: 'Low',     color: '#3b82f6',                    bg: 'rgba(59,130,246,0.12)' },
+  low:     { label: 'Low',     color: 'var(--color-accent)',           bg: 'color-mix(in srgb, var(--color-accent) 12%, transparent)' },
   medium:  { label: 'Medium',  color: 'var(--color-warning)',       bg: 'color-mix(in srgb, var(--color-warning) 12%, transparent)' },
   high:    { label: 'High',    color: 'var(--color-error)',         bg: 'color-mix(in srgb, var(--color-error) 12%, transparent)' },
 };
@@ -75,7 +75,7 @@ export function ApprovalBell() {
   const count = approvals.length;
 
   return (
-    <div ref={containerRef} className="fixed top-2 right-12 z-40">
+    <div ref={containerRef} className="jarvis-approval-dock fixed top-2 right-12 z-40">
       {/* Bell trigger */}
       <button
         onClick={() => setOpen(o => !o)}
@@ -105,7 +105,7 @@ export function ApprovalBell() {
       {/* Dropdown */}
       {open && (
         <div
-          className="absolute right-0 top-full mt-1 rounded-xl shadow-2xl overflow-hidden flex flex-col"
+          className="jarvis-approval-dropdown absolute right-0 top-full mt-1 rounded-xl shadow-2xl overflow-hidden flex flex-col"
           style={{
             width: '340px',
             maxHeight: '500px',
