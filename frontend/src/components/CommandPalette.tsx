@@ -277,13 +277,13 @@ export function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[15vh]"
+      className="jarvis-command-overlay fixed inset-0 z-50 flex items-start justify-center pt-[15vh]"
       onClick={() => setCommandPaletteOpen(false)}
     >
       <div className="fixed inset-0" style={{ background: 'rgba(0,0,0,0.5)' }} />
 
       <div
-        className="relative w-full max-w-lg rounded-xl overflow-hidden"
+        className="jarvis-command-palette relative w-full max-w-lg rounded-xl overflow-hidden"
         style={{
           background: 'var(--color-surface)',
           border: '1px solid var(--color-border)',
@@ -354,7 +354,7 @@ export function CommandPalette() {
         )}
 
         {/* Results */}
-        <div className="max-h-[400px] overflow-y-auto py-2">
+        <div className="jarvis-command-results max-h-[400px] overflow-y-auto py-2">
           {tab === 'installed' ? (
             filtered.length === 0 ? (
               <div className="px-4 py-6 text-center text-sm" style={{ color: 'var(--color-text-tertiary)' }}>
