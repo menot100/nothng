@@ -2307,3 +2307,178 @@
     transition: none !important;
   }
 }
+
+
+/* ADVANCED AI WORKSPACE — central conversation surface */
+.dark .jarvis-chat-page {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 24%, rgba(153, 122, 207, .075), transparent 54%),
+    rgba(7, 7, 10, .10) !important;
+}
+
+.dark .jarvis-chat-toolbar {
+  min-height: 42px;
+  background: linear-gradient(180deg, rgba(16, 14, 21, .40), rgba(16, 14, 21, .08));
+  border-bottom: 1px solid rgba(211, 202, 231, .075);
+}
+
+.dark .jarvis-chat-toolbar button {
+  border: 1px solid rgba(211, 202, 231, .12);
+  background: rgba(24, 21, 31, .52);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .jarvis-chat-scroll {
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(167, 139, 250, .045), transparent 62%),
+    transparent !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(183, 154, 255, .22) transparent;
+}
+
+.dark .jarvis-message-list {
+  padding-top: clamp(24px, 4vh, 48px);
+  padding-bottom: 34px;
+}
+
+.dark .jarvis-message-list .prose {
+  color: rgba(239, 236, 246, .94);
+  line-height: 1.78;
+  letter-spacing: .002em;
+}
+
+.dark .jarvis-message-list .prose p {
+  margin-top: .7em;
+  margin-bottom: .85em;
+}
+
+.dark .jarvis-message-list .prose h1,
+.dark .jarvis-message-list .prose h2,
+.dark .jarvis-message-list .prose h3,
+.dark .jarvis-message-list .prose h4 {
+  color: #f4f0fb;
+  letter-spacing: -.025em;
+}
+
+.dark .jarvis-message-list .prose a {
+  color: #c8b5ff;
+  text-decoration-color: rgba(200, 181, 255, .35);
+}
+
+.dark .jarvis-message-list .prose blockquote {
+  border-left-color: rgba(183, 154, 255, .55);
+  color: rgba(201, 195, 214, .88);
+  background: rgba(183, 154, 255, .045);
+  border-radius: 0 10px 10px 0;
+  padding: 8px 14px;
+}
+
+.dark .jarvis-message-list .prose :not(pre) > code {
+  color: #dfd2ff;
+  background: rgba(183, 154, 255, .10);
+  border: 1px solid rgba(183, 154, 255, .13);
+  border-radius: 5px;
+  padding: .12em .38em;
+}
+
+.dark .jarvis-message-list .prose pre,
+.dark .code-block-wrapper {
+  background: rgba(12, 11, 17, .78) !important;
+  border: 1px solid rgba(211, 202, 231, .13);
+  border-radius: 13px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025), 0 12px 30px rgba(0,0,0,.12);
+}
+
+.dark .jarvis-message-list .prose table {
+  border-color: rgba(211, 202, 231, .15);
+}
+
+.dark .jarvis-message-list .prose th {
+  background: rgba(183, 154, 255, .075);
+  color: #eee8fb;
+}
+
+.dark .jarvis-message-list .prose td,
+.dark .jarvis-message-list .prose th {
+  border-color: rgba(211, 202, 231, .12);
+}
+
+.dark .jarvis-message-list > div > div[style*="var(--color-user-bubble)"] {
+  background: linear-gradient(145deg, rgba(115, 91, 157, .30), rgba(42, 36, 55, .62)) !important;
+  border: 1px solid rgba(190, 175, 225, .19);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.055), 0 10px 28px rgba(0,0,0,.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.dark .jarvis-composer-wrap {
+  background: linear-gradient(180deg, rgba(7,7,10,0), rgba(7,7,10,.50) 28%, rgba(7,7,10,.72)) !important;
+  border-top: 1px solid rgba(211, 202, 231, .065);
+}
+
+.dark .jarvis-input-shell {
+  background:
+    linear-gradient(135deg, rgba(183,154,255,.055), transparent 52%),
+    rgba(15, 13, 21, .78) !important;
+  border: 1px solid rgba(211, 202, 231, .20) !important;
+  border-radius: 19px !important;
+  box-shadow: 0 16px 42px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.045);
+}
+
+.dark .jarvis-input-shell:focus-within {
+  border-color: rgba(183, 154, 255, .42) !important;
+  box-shadow: 0 0 0 3px rgba(183,154,255,.055), 0 18px 48px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.055);
+}
+
+.dark .jarvis-composer-textarea {
+  color: #f1edf8;
+  caret-color: #c5adff;
+}
+
+.dark .jarvis-composer-textarea::placeholder {
+  color: rgba(165, 157, 180, .68);
+}
+
+.dark .jarvis-send-button {
+  background: linear-gradient(145deg, rgba(183,154,255,.95), rgba(137,107,197,.92)) !important;
+  color: #120f19 !important;
+  border: 1px solid rgba(226, 215, 255, .28);
+  box-shadow: 0 5px 18px rgba(137,107,197,.18);
+}
+
+.dark .jarvis-send-button:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 7px 24px rgba(137,107,197,.28);
+}
+
+.dark .jarvis-composer-hint kbd {
+  color: rgba(194, 185, 211, .88);
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(211,202,231,.10);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+
+@media (max-width: 640px) {
+  .dark .jarvis-message-list {
+    padding-inline: 12px;
+  }
+  .dark .jarvis-message-list > div > div[style*="var(--color-user-bubble)"] {
+    max-width: 92%;
+  }
+  .dark .jarvis-composer-wrap {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dark .jarvis-input-shell,
+  .dark .jarvis-send-button,
+  .dark .jarvis-chat-toolbar button {
+    transition: none !important;
+  }
+}
