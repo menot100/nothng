@@ -2680,8 +2680,6 @@
   box-shadow: none !important;
 }
 @media (prefers-color-scheme: light) {
-  :root:not(.dark):not(.light) {
-  }
   :root:not(.dark):not(.light) .jarvis-input-shell {
     background: var(--color-input-bg, var(--color-surface)) !important;
       border-color: var(--color-input-border, var(--color-border)) !important;
