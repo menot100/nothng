@@ -34,7 +34,7 @@ function StepRow({
 }) {
   return (
     <div
-      className="flex items-center gap-4 px-5 py-4 rounded-xl transition-all"
+      className="jarvis-setup-step flex items-center gap-4 px-5 py-4 rounded-xl transition-all"
       style={{
         background: done
           ? 'var(--color-accent-subtle)'
@@ -161,12 +161,12 @@ export function SetupScreen({ onReady }: { onReady: () => void }) {
 
   return (
     <div
-      className="fixed inset-0 flex items-center justify-center"
+      className="jarvis-setup-screen fixed inset-0 flex items-center justify-center"
       style={{ background: 'var(--color-bg)' }}
     >
-      <div className="w-full max-w-md px-6">
+      <div className="jarvis-setup-card w-full max-w-md px-6">
         {/* Logo */}
-        <div className="text-center mb-10">
+        <div className="jarvis-setup-hero text-center mb-10">
           <div
             className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4"
             style={{ background: 'var(--color-accent-subtle)', color: 'var(--color-accent)' }}
