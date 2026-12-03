@@ -793,7 +793,7 @@
   line-height: 1.75;
 }
 
-.jarvis-input-shell {
+.dark .jarvis-input-shell {
   border: 1px solid var(--color-input-border);
   background: var(--color-input-bg);
   box-shadow: 0 12px 38px rgba(0, 0, 0, 0.16);
@@ -923,7 +923,7 @@
   background: var(--color-bg-tertiary);
 }
 
-.jarvis-chat-scroll {
+.dark .jarvis-chat-scroll {
   background:
     radial-gradient(ellipse at 50% 38%, rgba(167,139,250,.035), transparent 54%),
     var(--color-bg);
@@ -978,7 +978,7 @@
   padding-bottom: 36px;
 }
 
-.jarvis-composer-wrap {
+.dark .jarvis-composer-wrap {
   position: relative;
   z-index: 4;
   padding-top: 15px;
@@ -1200,7 +1200,7 @@
   transform: translateX(2px);
 }
 
-.jarvis-nav-item.is-active {
+.dark .jarvis-nav-item.is-active {
   color: var(--color-text);
   background: linear-gradient(100deg, rgba(167,139,250,0.105), rgba(167,139,250,0.025));
   border-color: rgba(167,139,250,0.15);
@@ -1336,7 +1336,7 @@
 
 
 /* HOLOGRAPHIC INTELLIGENCE BAY */
-.jarvis-intelligence-bay {
+.dark .jarvis-intelligence-bay {
   position: relative;
   isolation: isolate;
   display: flex;
@@ -1517,7 +1517,7 @@
 }
 
 /* JARVIS SPATIAL VOICE WORKSPACE — face renderer remains untouched */
-.jarvis-spatial-page {
+.dark .jarvis-spatial-page {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -1564,7 +1564,7 @@
   to { transform: translate3d(1%, -1.2%, 0) scale(1.045); opacity: .78; }
 }
 
-.jarvis-spatial-topbar {
+.dark .jarvis-spatial-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1633,7 +1633,7 @@
   perspective: 1400px;
 }
 
-.jarvis-spatial-panel {
+.dark .jarvis-spatial-panel {
   min-width: 0;
   padding: 17px 15px 14px;
   border: 1px solid color-mix(in srgb, var(--color-accent) 20%, var(--color-border));
@@ -1814,7 +1814,7 @@
   margin-inline: auto;
 }
 
-.jarvis-spatial-bottom .jarvis-input-shell {
+.dark .jarvis-spatial-bottom .jarvis-input-shell {
   border: 1px solid color-mix(in srgb, var(--color-accent) 28%, var(--color-border));
   background: color-mix(in srgb, var(--color-bg-secondary) 86%, transparent);
   box-shadow:
@@ -1949,7 +1949,6 @@
    JARVIS SPATIAL GLASS FINISH — global translucent surfaces
    UI-only overrides; preserves existing page and component logic.
    ========================================================== */
-:root,
 .dark {
   --color-bg: #07070a;
   --color-bg-secondary: rgba(17, 17, 22, 0.72);
@@ -1970,7 +1969,7 @@
   color-scheme: dark;
 }
 
-body {
+.dark body {
   background:
     radial-gradient(ellipse at 50% -18%, rgba(143, 112, 205, 0.16), transparent 48%),
     radial-gradient(ellipse at 4% 82%, rgba(111, 82, 157, 0.09), transparent 38%),
@@ -1978,19 +1977,19 @@ body {
     #07070a !important;
 }
 
-.hud-backdrop {
+.dark .hud-backdrop {
   background:
     radial-gradient(ellipse at 50% 4%, rgba(167, 139, 250, 0.10), transparent 52%),
     radial-gradient(ellipse at 88% 100%, rgba(130, 100, 175, 0.07), transparent 42%) !important;
 }
 
-.hud-backdrop::after {
+.dark .hud-backdrop::after {
   opacity: 0.22 !important;
   mix-blend-mode: soft-light !important;
   filter: grayscale(1) !important;
 }
 
-.jarvis-sidebar {
+.dark .jarvis-sidebar {
   background: rgba(10, 9, 14, 0.70) !important;
   border-color: rgba(211, 202, 231, 0.13) !important;
   backdrop-filter: blur(26px) saturate(125%);
@@ -1998,14 +1997,14 @@ body {
   box-shadow: 12px 0 42px rgba(0, 0, 0, 0.16), inset -1px 0 rgba(255,255,255,0.025);
 }
 
-.jarvis-page {
+.dark .jarvis-page {
   background:
     radial-gradient(ellipse at 52% -12%, rgba(153, 122, 207, 0.095), transparent 52%),
     transparent !important;
 }
 
-.jarvis-page .hud-panel,
-.hud-panel {
+.dark .jarvis-page .hud-panel,
+.dark .hud-panel {
   background:
     linear-gradient(145deg, rgba(190, 169, 235, 0.055), transparent 55%),
     rgba(18, 17, 24, 0.58) !important;
@@ -2015,9 +2014,9 @@ body {
   -webkit-backdrop-filter: blur(22px) saturate(120%);
 }
 
-.jarvis-model-control,
-.jarvis-search-box,
-.jarvis-quick-action {
+.dark .jarvis-model-control,
+.dark .jarvis-search-box,
+.dark .jarvis-quick-action {
   background: rgba(22, 20, 29, 0.58) !important;
   border-color: rgba(211, 202, 231, 0.13) !important;
   backdrop-filter: blur(16px);
@@ -2085,11 +2084,11 @@ body {
 }
 
 @supports not ((backdrop-filter: blur(1px))) {
-  .jarvis-sidebar,
-  .jarvis-page .hud-panel,
-  .hud-panel,
-  .jarvis-input-shell,
-  .jarvis-spatial-panel {
+  .dark .jarvis-sidebar,
+  .dark .jarvis-page .hud-panel,
+  .dark .hud-panel,
+  .dark .jarvis-input-shell,
+  .dark .jarvis-spatial-panel {
     background-color: rgba(17, 16, 23, 0.94) !important;
   }
 }
@@ -2102,7 +2101,7 @@ body {
 
 
 /* SPATIAL GLASS — shared treatment for every routed workspace page */
-.jarvis-page {
+.dark .jarvis-page {
   isolation: isolate;
   background:
     radial-gradient(ellipse at 50% 0%, rgba(160, 132, 214, 0.10), transparent 48%),
@@ -2122,8 +2121,8 @@ body {
   text-shadow: 0 0 24px rgba(190, 165, 255, 0.10);
 }
 
-.jarvis-page [style*="var(--color-surface)"],
-.jarvis-page [style*="var(--color-bg-secondary)"] {
+.dark .jarvis-page [style*="var(--color-surface)"],
+.dark .jarvis-page [style*="var(--color-bg-secondary)"] {
   background-color: rgba(19, 17, 26, 0.54) !important;
   border-color: rgba(211, 202, 231, 0.15) !important;
   box-shadow: 0 14px 38px rgba(0,0,0,0.13), inset 0 1px 0 rgba(255,255,255,0.035);
@@ -2131,9 +2130,9 @@ body {
   -webkit-backdrop-filter: blur(20px) saturate(125%);
 }
 
-.jarvis-page input,
-.jarvis-page select,
-.jarvis-page textarea {
+.dark .jarvis-page input,
+.dark .jarvis-page select,
+.dark .jarvis-page textarea {
   background-color: rgba(12, 11, 17, 0.62) !important;
   border-color: rgba(211, 202, 231, 0.17) !important;
   backdrop-filter: blur(14px);
@@ -2148,11 +2147,11 @@ body {
   box-shadow: 0 5px 22px rgba(139, 92, 246, 0.075);
 }
 
-.jarvis-page [style*="var(--color-bg-tertiary)"] {
+.dark .jarvis-page [style*="var(--color-bg-tertiary)"] {
   background-color: rgba(31, 27, 40, 0.54) !important;
 }
 
-.jarvis-chat-page {
+.dark .jarvis-chat-page {
   background: rgba(7, 7, 10, 0.12) !important;
 }
 
@@ -2160,13 +2159,13 @@ body {
   min-width: 0;
 }
 
-.jarvis-page pre,
-.jarvis-page code {
+.dark .jarvis-page pre,
+.dark .jarvis-page code {
   border-color: rgba(211, 202, 231, 0.12);
 }
 
 @media (max-width: 767px) {
-  .jarvis-page {
+  .dark .jarvis-page {
     background:
       radial-gradient(ellipse at 50% 0%, rgba(160, 132, 214, 0.075), transparent 48%),
       rgba(7, 7, 10, 0.20) !important;
@@ -2177,5 +2176,64 @@ body {
   .jarvis-page *,
   .jarvis-chat-page * {
     scroll-behavior: auto !important;
+  }
+}
+
+
+/* System theme support: keep the spatial finish dark only when the app
+   follows the OS theme; explicit .light remains respected. */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) body {
+    background:
+      radial-gradient(ellipse at 50% -18%, rgba(143, 112, 205, 0.16), transparent 48%),
+      radial-gradient(ellipse at 4% 82%, rgba(111, 82, 157, 0.09), transparent 38%),
+      radial-gradient(ellipse at 96% 72%, rgba(155, 133, 184, 0.07), transparent 34%),
+      #07070a !important;
+  }
+  :root:not(.light) .jarvis-sidebar {
+    background: rgba(10, 9, 14, 0.70) !important;
+    border-color: rgba(211, 202, 231, 0.13) !important;
+    backdrop-filter: blur(26px) saturate(125%);
+    -webkit-backdrop-filter: blur(26px) saturate(125%);
+  }
+}
+
+/* Fine glass details for navigation and the preserved holographic face */
+.dark .jarvis-icon-button,
+.dark .jarvis-nav-item,
+.dark .jarvis-sidebar-open {
+  background: rgba(25, 22, 34, 0.48);
+  border: 1px solid rgba(211, 202, 231, 0.10);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: background .22s ease, border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+
+.dark .jarvis-icon-button:hover,
+.dark .jarvis-nav-item:hover,
+.dark .jarvis-sidebar-open:hover {
+  background: rgba(115, 87, 157, 0.20);
+  border-color: rgba(190, 175, 225, 0.25);
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.10);
+}
+
+.dark .jarvis-hologram__ambient {
+  background: radial-gradient(ellipse, rgba(160, 125, 235, .20), rgba(91, 55, 150, .07) 48%, transparent 72%);
+  filter: blur(34px);
+}
+
+.dark .jarvis-hologram__particles {
+  opacity: .27;
+}
+
+.dark .jarvis-spatial-panel {
+  box-shadow: 0 18px 46px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.045);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jarvis-icon-button,
+  .jarvis-nav-item,
+  .jarvis-sidebar-open {
+    transition: none !important;
   }
 }
