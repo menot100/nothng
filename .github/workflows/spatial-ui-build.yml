@@ -1,0 +1,50 @@
+name: JARVIS Spatial UI Build
+
+on:
+  push:
+    branches:
+      - spatial-ui-redesign
+    paths:
+      - "frontend/**"
+      - ".github/workflows/spatial-ui-build.yml"
+  pull_request:
+    branches:
+      - spatial-ui-redesign
+    paths:
+      - "frontend/**"
+      - ".github/workflows/spatial-ui-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spatial-ui-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend-build:
+    name: TypeScript and Vite build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.22.0"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install declared npm version
+        run: npm install --global npm@11.19.0
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build frontend
+        run: npm run build
