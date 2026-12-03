@@ -79,17 +79,19 @@ export function SystemPanel() {
       style={{
         width: 280,
         minWidth: 280,
-        background: 'var(--color-bg)',
-        borderLeft: '1px solid var(--color-border)',
+        background: 'rgba(14, 12, 20, 0.58)',
+        borderLeft: '1px solid rgba(211, 202, 231, 0.15)',
+        backdropFilter: 'blur(28px) saturate(130%)',
+        WebkitBackdropFilter: 'blur(28px) saturate(130%)',
       }}
     >
       {/* Header */}
       <div
         className="flex items-center justify-between px-4 py-3 shrink-0"
-        style={{ borderBottom: '1px solid var(--color-border)' }}
+        style={{ borderBottom: '1px solid rgba(211, 202, 231, 0.13)', background: 'rgba(183, 154, 255, 0.035)' }}
       >
         <span className="text-xs font-semibold tracking-wide uppercase" style={{ color: 'var(--color-text-secondary)' }}>
-          System
+          Holographic Intelligence Bay
         </span>
         <button
           onClick={toggleSystemPanel}
@@ -152,7 +154,7 @@ export function SystemPanel() {
           {/* Local */}
           <div
             className="flex items-center gap-2 rounded-lg px-3 py-2 mb-2"
-            style={{ background: 'var(--color-accent-subtle)', border: '1px solid var(--color-accent)' }}
+            style={{ background: 'rgba(183, 154, 255, 0.09)', border: '1px solid rgba(183, 154, 255, 0.24)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.035)' }}
           >
             <HardDrive size={14} style={{ color: 'var(--color-accent)' }} />
             <div className="flex-1 min-w-0">
@@ -173,8 +175,8 @@ export function SystemPanel() {
                   key={provider.name}
                   className="flex items-center gap-2 rounded-lg px-3 py-2"
                   style={{
-                    background: provider.primary ? 'var(--color-bg-secondary)' : 'var(--color-bg-secondary)',
-                    border: provider.primary ? '1px solid var(--color-border-accent, var(--color-accent))' : '1px solid transparent',
+                    background: 'rgba(255, 255, 255, 0.025)',
+                    border: provider.primary ? '1px solid rgba(211, 202, 231, 0.20)' : '1px solid rgba(211, 202, 231, 0.07)',
                   }}
                 >
                   <Cloud size={14} style={{ color: 'var(--color-text-tertiary)' }} />
@@ -228,7 +230,7 @@ function MiniStat({
   return (
     <div
       className="rounded-lg px-2.5 py-2"
-      style={{ background: 'var(--color-bg-secondary)', border: '1px solid var(--color-border)' }}
+      style={{ background: 'rgba(255, 255, 255, 0.035)', border: '1px solid rgba(211, 202, 231, 0.12)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.025)' }}
     >
       <div className="flex items-center gap-1 mb-0.5">
         <Icon size={10} style={{ color: 'var(--color-accent)' }} />
