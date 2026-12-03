@@ -16,7 +16,6 @@ import { useAppStore } from './lib/store';
 import { fetchModels, fetchServerInfo, fetchSavings, isTauri } from './lib/api';
 
 import { UpdateChecker } from './components/Desktop/UpdateChecker';
-import { track, hashId } from './lib/analytics';
 
 
 export default function App() {
@@ -27,7 +26,9 @@ export default function App() {
     // on reinstalls or dev reloads.
     if (!localStorage.getItem('oj-setup-completed')) {
       localStorage.setItem('oj-setup-completed', '1');
-      track('setup_completed', { preset: 'default' });
+      void import('./lib/analytics').then(({ track }) => {
+        track('setup_completed', { preset: 'default' });
+      });
     }
   }, []);
   const prevModelRef = useRef<string>('');
@@ -99,6 +100,7 @@ export default function App() {
     prevModelRef.current = curr;
     if (!prev || !curr || prev === curr) return;
     void (async () => {
+      const { hashId, track } = await import('./lib/analytics');
       const [fromHash, toHash] = await Promise.all([
         hashId(prev),
         hashId(curr),
@@ -115,7 +117,9 @@ export default function App() {
   // registered in analytics.ts initAnalytics, so no per-call props needed.
   useEffect(() => {
     const t = setTimeout(() => {
-      track('app_opened', {});
+      void import('./lib/analytics').then(({ track }) => {
+        track('app_opened', {});
+      });
     }, 500);
     return () => clearTimeout(t);
   }, []);
