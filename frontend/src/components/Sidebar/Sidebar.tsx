@@ -180,7 +180,7 @@ export function Sidebar() {
 
       {historyOpen && sidebarOpen && (
         <div
-          className="fixed left-[84px] top-3 bottom-3 z-50 w-[280px] max-w-[calc(100vw-96px)] flex flex-col rounded-2xl border shadow-2xl p-3"
+          className="jarvis-history-dock fixed left-[84px] top-3 bottom-3 z-50 w-[280px] max-w-[calc(100vw-96px)] flex flex-col rounded-2xl border shadow-2xl p-3"
           style={{
             background: 'var(--color-sidebar)',
             borderColor: 'var(--color-border)',
