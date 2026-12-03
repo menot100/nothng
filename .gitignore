@@ -1,0 +1,5 @@
+# Frontend dependencies
+/frontend/node_modules/
+
+# Generated Vite production output
+/src/openjarvis/server/static/
