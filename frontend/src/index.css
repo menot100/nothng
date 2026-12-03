@@ -2482,3 +2482,106 @@
     transition: none !important;
   }
 }
+
+
+/* ROUTED WORKSPACES — shared HUD hierarchy and telemetry surfaces */
+.dark .jarvis-page header {
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(211, 202, 231, .085);
+}
+
+.dark .jarvis-page header h1 {
+  color: rgba(246, 243, 251, .97) !important;
+  letter-spacing: -.025em;
+  text-shadow: 0 0 26px rgba(183, 154, 255, .12);
+}
+
+.dark .jarvis-page header p {
+  color: rgba(180, 174, 194, .82) !important;
+}
+
+.dark .jarvis-page .hud-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 17px;
+  border: 1px solid rgba(211, 202, 231, .145) !important;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(183, 154, 255, .065), transparent 48%),
+    linear-gradient(145deg, rgba(190, 169, 235, .045), transparent 58%),
+    rgba(15, 14, 20, .68) !important;
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, .19),
+    inset 0 1px 0 rgba(255, 255, 255, .045);
+  backdrop-filter: blur(24px) saturate(125%);
+  -webkit-backdrop-filter: blur(24px) saturate(125%);
+}
+
+.dark .jarvis-page .hud-panel .hud-label {
+  color: rgba(185, 177, 202, .78);
+  letter-spacing: .15em;
+}
+
+.dark .jarvis-page [style*="var(--color-accent-subtle)"] {
+  background:
+    linear-gradient(120deg, rgba(183, 154, 255, .12), rgba(183, 154, 255, .035)) !important;
+  border-color: rgba(183, 154, 255, .20) !important;
+}
+
+.dark .jarvis-page [style*="var(--color-bg-secondary)"] {
+  background-color: rgba(23, 21, 30, .62) !important;
+}
+
+.dark .jarvis-page [style*="var(--color-bg-tertiary)"] {
+  background-color: rgba(35, 30, 45, .62) !important;
+}
+
+.dark .jarvis-page .hud-panel button {
+  border-radius: 10px;
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.dark .jarvis-page .hud-panel button:hover:not(:disabled) {
+  border-color: rgba(183, 154, 255, .25) !important;
+  background-color: rgba(183, 154, 255, .075) !important;
+}
+
+.dark .jarvis-page .recharts-cartesian-grid line {
+  stroke: rgba(211, 202, 231, .10);
+}
+
+.dark .jarvis-page .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: rgba(15, 13, 21, .94) !important;
+  border: 1px solid rgba(211, 202, 231, .17) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .28);
+  backdrop-filter: blur(18px);
+}
+
+.dark .jarvis-log-console {
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(183, 154, 255, .055), transparent 42%),
+    rgba(8, 8, 12, .72) !important;
+  border-color: rgba(211, 202, 231, .15) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025), 0 18px 42px rgba(0, 0, 0, .16);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(183, 154, 255, .22) transparent;
+}
+
+.dark .jarvis-log-console > div:not(:last-child) {
+  border-bottom: 1px solid rgba(211, 202, 231, .035);
+}
+
+@media (max-width: 640px) {
+  .dark .jarvis-page header {
+    padding-bottom: 12px;
+  }
+  .dark .jarvis-page .hud-panel {
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dark .jarvis-page .hud-panel button {
+    transition: none !important;
+  }
+}
